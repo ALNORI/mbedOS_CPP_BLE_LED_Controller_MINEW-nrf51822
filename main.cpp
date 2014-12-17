@@ -49,16 +49,17 @@ void onDataWritten(const GattCharacteristicWriteCBParams *params)
     }
 }
 
+/* Periodic Ticker callback */
 void periodicCallback(void)
 {
-    led1 = !led1;
+    led1 = !led1;                             // Toggle LED 1
 }
 
 int main(void)
 {
     led1 = 1;
-    Ticker ticker;
-    ticker.attach(periodicCallback, 1);
+    Ticker ticker;                            // Create period timer
+    ticker.attach(periodicCallback, 1);       // Attach ticker callback function with a period of 1 second
 
     DEBUG("Initialising the nRF51822\n\r");
     ble.init();
